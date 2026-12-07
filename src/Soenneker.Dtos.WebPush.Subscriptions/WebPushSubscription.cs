@@ -1,0 +1,13 @@
+using System.Text.Json.Serialization;
+using Soenneker.Dtos.WebPush.SubscriptionKeys;
+
+namespace Soenneker.Dtos.WebPush.Subscriptions;
+
+/// <summary>A browser subscription in the Push API wire format. ExpirationTime is Unix milliseconds when supplied.</summary>
+public sealed record WebPushSubscription(
+    [property: JsonPropertyName("endpoint")] string Endpoint,
+    [property: JsonPropertyName("expirationTime")] long? ExpirationTime,
+    [property: JsonPropertyName("keys")] WebPushSubscriptionKeys Keys)
+{
+    public override string ToString() => nameof(WebPushSubscription);
+}
